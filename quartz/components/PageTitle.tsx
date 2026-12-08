@@ -8,7 +8,10 @@ const PageTitle: QuartzComponent = ({ fileData, cfg, displayClass }: QuartzCompo
   const baseDir = pathToRoot(fileData.slug!)
   return (
     <h1 class={classNames(displayClass, "page-title")}>
-      <a href={baseDir}>{title}</a>
+      <a href={baseDir}>
+        <img class="site-logo" src={`${baseDir}/static/logo.svg`} alt="" width="36" height="36" />
+        {title}
+      </a>
     </h1>
   )
 }
@@ -16,6 +19,17 @@ const PageTitle: QuartzComponent = ({ fileData, cfg, displayClass }: QuartzCompo
 PageTitle.css = `
 .page-title {
   margin: 0;
+}
+.page-title a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.page-title img.site-logo {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  border-radius: 0;
 }
 `
 
