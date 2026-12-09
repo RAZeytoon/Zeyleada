@@ -67,8 +67,8 @@ export const defaultContentPageLayout: PageLayout = {
     Component.DesktopOnly(Component.PageTitle()),
     Component.Search(),
     Component.DesktopOnly(Component.Darkmode()),
-    Component.DesktopOnly(explorer()),
     Component.DesktopOnly(Component.TableOfContents()),
+    Component.DesktopOnly(explorer()),
 
     // موبایل و تبلت: گراف و بک‌لینک‌ها زیر نوشته (نمونه‌ی جدای گراف، با شناسه‌ی «-m»)
     Component.MobileOnly(Component.Graph()),

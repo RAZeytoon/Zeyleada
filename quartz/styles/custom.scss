@@ -232,13 +232,6 @@ h3.poem-title::before {
     // ستون راست در Quartz flex-wrap: wrap دارد؛ با max-height، آیتم‌ها به‌جای اسکرول در ستون‌های افقی می‌شکستند
     flex-wrap: nowrap;
   }
-
-  // اکسپلورر بلند است؛ با اسکرول داخلی، فهرست مطالب زیرش همیشه در دید می‌ماند
-  .page > #quartz-body .sidebar .explorer #explorer-content {
-    max-height: 26vh;
-    overflow-y: auto;
-    scrollbar-width: thin;
-  }
 }
 
 // نمایشگرهای بزرگ: متن کمی درشت‌تر تا ستون وسط توی صفحه گم نشود
@@ -728,4 +721,51 @@ article img {
   .page > #quartz-body .sidebar .toc {
     margin-inline: 3px;
   }
+}
+
+// ستون کناری: فقط خود ستون اسکرول می‌خورد، نه جعبه‌های داخلش
+.page > #quartz-body .sidebar {
+  & .explorer,
+  & .toc {
+    flex: 0 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 0.92rem;
+  }
+
+  & #explorer-content,
+  & #toc-content,
+  & #explorer-content ul.overflow,
+  & #toc-content ul.overflow,
+  & .toc ul.overflow {
+    max-height: none;
+  }
+
+  & #explorer-content:not(.collapsed),
+  & #toc-content:not(.collapsed),
+  & ul#explorer-ul,
+  & #toc-content ul.overflow {
+    overflow: visible;
+  }
+
+  & #explorer-content.collapsed,
+  & #toc-content.collapsed {
+    max-height: 0;
+  }
+
+  & .overflow::after {
+    display: none;
+  }
+}
+
+#toc-content ul > li > a {
+  opacity: 0.7;
+}
+
+.page > #quartz-body .sidebar .explorer,
+.page > #quartz-body .sidebar .toc {
+  height: auto;
+  max-height: none;
+  min-height: fit-content;
+  overflow: visible;
 }
