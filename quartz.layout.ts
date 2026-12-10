@@ -30,13 +30,12 @@ export const sharedPageComponents: SharedLayout = {
     Component.RelatedNotes(),
     Component.HubList(),
     Component.IndexOnly(
-      Component.RecentNotes({
-        title: isEn ? "Latest posts" : "تازه‌ها",
-        limit: 6,
+      Component.BlogFeed({
+        title: isEn ? "Latest posts" : "تازه‌ترین نوشته‌ها",
+        limit: 12,
         filter: (f) =>
-          f.slug !== "index" && !f.slug?.endsWith("/index") && !f.slug?.startsWith("tags/"),
-        showTags: false,
-        linkToMore: false,
+          f.slug !== "index" && !f.slug?.endsWith("/index") && !f.slug?.startsWith("tags/") &&
+          f.slug?.split("/").length! > 1 && !/^(\d|جمله)/.test(f.slug?.split("/")[0] ?? ""),
       }),
     ),
   ],

@@ -18,6 +18,7 @@ import Footer from "./Footer"
 import DesktopOnly from "./DesktopOnly"
 import MobileOnly from "./MobileOnly"
 import RecentNotes from "./RecentNotes"
+import BlogFeed from "./BlogFeed"
 import Breadcrumbs from "./Breadcrumbs"
 import IndexOnly from "./IndexOnly"
 import LanguageSwitch from "./LanguageSwitch"
@@ -50,6 +51,7 @@ export {
   DesktopOnly,
   MobileOnly,
   RecentNotes,
+  BlogFeed,
   NotFound,
   Breadcrumbs,
 }
